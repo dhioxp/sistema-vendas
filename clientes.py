@@ -15,21 +15,25 @@ numeros = [123]
 bairros = ["Centro"]
 
 
-clientes.append("Ana")
+novo_nome = input("Nome do novo cliente: ")
+novo_telefone = input("Telefone: ")
+novo_documento = input("CPF ou CNPJ: ")
+novo_email = input("E-mail: ")
+novo_cep = input("CEP: ")
+nova_rua = input("Rua: ")
+novo_numero = int(input("Número: "))
+novo_bairro = input("Bairro: ")
 
-telefones.append("98888-2222")
+clientes.append(novo_nome)
+telefones.append(novo_telefone)
+documentos.append(novo_documento)
+emails.append(novo_email)
+ceps.append(novo_cep)
+ruas.append(nova_rua)
+numeros.append(novo_numero)
+bairros.append(novo_bairro)
 
-documentos.append("987.654.321-00")
-
-emails.append("ana@email.com")
-
-ceps.append("38400-100")
-
-ruas.append("Rua das Palmeiras")
-
-numeros.append(45)
-
-bairros.append("Santa Mônica")
+print("Cliente cadastrado")
 
 
 nome_procurado = input("Nome do cliente: ")

@@ -14,6 +14,24 @@ itens = ["Capacitor", "Compressor", "Filtro", "Termostato", "Fusivel"]
 quantidades = [7, 6, 8, 10, 0]
 precos = [10, 300, 100, 50, 5]
 
+try:
+    arquivo = open("estoque.txt", "r")
+    itens = []
+    quantidades = []
+    precos = []
+    for linha in arquivo:
+        partes = linha.strip().split(";")
+        itens.append(partes[0])
+        quantidades.append(int(partes[1]))
+        precos.append(int(partes[2]))
+    arquivo.close()
+except FileNotFoundError:
+    print("Arquivo de estoque ainda não existe, criando com os itens iniciais")
+    arquivo = open("estoque.txt", "w")
+    for posicao, item in enumerate(itens):
+        arquivo.write(item + ";" + str(quantidades[posicao]) + ";" + str(precos[posicao]) + "\n")
+    arquivo.close()
+
 
 if administrador_logado:
     novo_item = input("Nome do novo item: ")
@@ -27,6 +45,10 @@ if administrador_logado:
         itens.append(novo_item)
         quantidades.append(nova_quantidade)
         precos.append(novo_preco)
+
+        arquivo = open("estoque.txt", "a")
+        arquivo.write(novo_item + ";" + str(nova_quantidade) + ";" + str(novo_preco) + "\n")
+        arquivo.close()
 
         print("Item cadastrado")
 
@@ -50,6 +72,11 @@ if administrador_logado:
                     print("Opção inválida")
         if not item_encontrado:
             print("Item não encontrado")
+
+        arquivo = open("estoque.txt", "w")
+        for posicao, item in enumerate(itens):
+            arquivo.write(item + ";" + str(quantidades[posicao]) + ";" + str(precos[posicao]) + "\n")
+        arquivo.close()
 else:
     print("Área de administrador. Acesso negado para cadastro de item")
 

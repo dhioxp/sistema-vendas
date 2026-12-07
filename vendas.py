@@ -7,9 +7,9 @@ ruas = ["Rua das Flores", "Rua das Palmeiras"]
 numeros = [123, 45]
 bairros = ["Centro", "Santa Mônica"]
 
-itens = ["Capacitor", "Compressor", "Filtro", "Termostato"]
-quantidades = [7, 6, 8, 10]
-precos = [10, 300, 100, 50]
+itens = ["Capacitor", "Compressor", "Filtro", "Termostato", "Fusivel"]
+quantidades = [7, 6, 8, 10, 0]
+precos = [10, 300, 100, 50, 5]
 
 cliente_venda = input("Nome do cliente: ")
 item_venda = input("Item: ")
@@ -22,8 +22,10 @@ for cliente in clientes:
         cliente_encontrado = True
 
 if cliente_encontrado:
+    item_encontrado = False
     for posicao, item in enumerate(itens):
         if item == item_venda:
+            item_encontrado = True
             if quantidade_pedida <= quantidades[posicao]:
                 quantidades[posicao] = quantidades[posicao] - quantidade_pedida
                 total_venda = quantidade_pedida * precos[posicao]
@@ -32,5 +34,7 @@ if cliente_encontrado:
                 print("Estoque restante:", quantidades[posicao])
             else:
                 print("Erro, a venda não foi concluída. Estoque insuficiente para prosseguir, reveja o carrinho")
+    if not item_encontrado:
+        print("Item não encontrado")
 else:
     print("Cliente não encontrado")

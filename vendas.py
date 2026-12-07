@@ -1,0 +1,28 @@
+clientes = ["Maria", "Ana"]
+telefones = ["99999-1111", "98888-2222"]
+documentos = ["123.456.789-00", "987.654.321-00"]
+emails = ["maria@email.com", "ana@email.com"]
+ceps = ["38400-000", "38400-100"]
+ruas = ["Rua das Flores", "Rua das Palmeiras"]
+numeros = [123, 45]
+bairros = ["Centro", "Santa Mônica"]
+
+itens = ["Capacitor", "Compressor", "Filtro", "Termostato"]
+quantidades = [7, 6, 8, 10]
+precos = [10, 300, 100, 50]
+
+cliente_venda = "Ana"
+item_venda = "Compressor"
+quantidade_pedida = 1
+
+cliente_encontrado = False
+
+for cliente in clientes:
+    if cliente == cliente_venda:
+        cliente_encontrado = True
+
+if cliente_encontrado:
+    for posicao, item in enumerate(itens):
+        if item == item_venda:
+            if quantidade_pedida <= quantidades[posicao]:
+                quantidades[posicao] = quantidades[posicao] - quantidade_pedida

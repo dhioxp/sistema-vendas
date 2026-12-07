@@ -1,39 +1,56 @@
 clientes = ["Maria"]
-
 telefones = ["99999-1111"]
-
 documentos = ["123.456.789-00"]
-
 emails = ["maria@email.com"]
-
 ceps = ["38400-000"]
-
 ruas = ["Rua das Flores"]
-
 numeros = [123]
-
 bairros = ["Centro"]
+
+try:
+    arquivo = open("clientes.txt", "r")
+    for linha in arquivo:
+        partes = linha.strip().split(";")
+        clientes.append(partes[0])
+        telefones.append(partes[1])
+        documentos.append(partes[2])
+        emails.append(partes[3])
+        ceps.append(partes[4])
+        ruas.append(partes[5])
+        numeros.append(int(partes[6]))
+        bairros.append(partes[7])
+    arquivo.close()
+except FileNotFoundError:
+    print("Arquivo de clientes ainda não existe, começando só com a Maria")
 
 
 novo_nome = input("Nome do novo cliente: ")
-novo_telefone = input("Telefone: ")
-novo_documento = input("CPF ou CNPJ: ")
-novo_email = input("E-mail: ")
-novo_cep = input("CEP: ")
-nova_rua = input("Rua: ")
-novo_numero = int(input("Número: "))
-novo_bairro = input("Bairro: ")
 
-clientes.append(novo_nome)
-telefones.append(novo_telefone)
-documentos.append(novo_documento)
-emails.append(novo_email)
-ceps.append(novo_cep)
-ruas.append(nova_rua)
-numeros.append(novo_numero)
-bairros.append(novo_bairro)
+if novo_nome in clientes:
+    print("Cliente já cadastrado")
+else:
+    novo_telefone = input("Telefone: ")
+    novo_documento = input("CPF ou CNPJ: ")
+    novo_email = input("E-mail: ")
+    novo_cep = input("CEP: ")
+    nova_rua = input("Rua: ")
+    novo_numero = int(input("Número: "))
+    novo_bairro = input("Bairro: ")
 
-print("Cliente cadastrado")
+    clientes.append(novo_nome)
+    telefones.append(novo_telefone)
+    documentos.append(novo_documento)
+    emails.append(novo_email)
+    ceps.append(novo_cep)
+    ruas.append(nova_rua)
+    numeros.append(novo_numero)
+    bairros.append(novo_bairro)
+
+    arquivo = open("clientes.txt", "a")
+    arquivo.write(novo_nome + ";" + novo_telefone + ";" + novo_documento + ";" + novo_email + ";" + novo_cep + ";" + nova_rua + ";" + str(novo_numero) + ";" + novo_bairro + "\n")
+    arquivo.close()
+
+    print("Cliente cadastrado")
 
 
 nome_procurado = input("Nome do cliente: ")

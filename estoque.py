@@ -29,6 +29,27 @@ if administrador_logado:
         precos.append(novo_preco)
 
         print("Item cadastrado")
+
+    item_mudar = input("Qual item quer modificar? (ou Enter para pular): ")
+
+    if item_mudar != "":
+        item_encontrado = False
+        for posicao, item in enumerate(itens):
+            if item == item_mudar:
+                item_encontrado = True
+                o_que_mudar = input("O que quer mudar? (quantidade/preco): ")
+                if o_que_mudar == "quantidade":
+                    nova_quantidade = int(input("Nova quantidade: "))
+                    quantidades[posicao] = nova_quantidade
+                    print("Item modificado")
+                elif o_que_mudar == "preco":
+                    novo_preco = int(input("Novo preço: "))
+                    precos[posicao] = novo_preco
+                    print("Item modificado")
+                else:
+                    print("Opção inválida")
+        if not item_encontrado:
+            print("Item não encontrado")
 else:
     print("Área de administrador. Acesso negado para cadastro de item")
 

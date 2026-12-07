@@ -4,7 +4,7 @@ documento_cliente = "123.456.789-00"
 email_cliente = "maria@email.com"
 cep_cliente = "38400-000"
 rua_cliente = "Rua das Flores"
-numero_cliente = 123
+numero_cliente = 1234
 bairro_cliente = "Centro"
 
 nome_procurado = "Maria"

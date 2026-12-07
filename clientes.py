@@ -30,9 +30,25 @@ if novo_nome in clientes:
     print("Cliente já cadastrado")
 else:
     novo_telefone = input("Telefone: ")
+    while len(novo_telefone) != 11 or not novo_telefone.isdigit():
+        print("Informação inválida ou incorreta, tente novamente")
+        novo_telefone = input("Telefone: ")
+
     novo_documento = input("CPF ou CNPJ: ")
+    while len(novo_documento) != 11 or not novo_documento.isdigit():
+        print("Informação inválida ou incorreta, tente novamente")
+        novo_documento = input("CPF ou CNPJ: ")
+
     novo_email = input("E-mail: ")
+    while "@" not in novo_email or (not novo_email.endswith(".com") and not novo_email.endswith(".com.br")):
+        print("Informação inválida ou incorreta, tente novamente")
+        novo_email = input("E-mail: ")
+
     novo_cep = input("CEP: ")
+    while len(novo_cep) != 8 or not novo_cep.isdigit():
+        print("Informação inválida ou incorreta, tente novamente")
+        novo_cep = input("CEP: ")
+
     nova_rua = input("Rua: ")
     novo_numero = int(input("Número: "))
     novo_bairro = input("Bairro: ")

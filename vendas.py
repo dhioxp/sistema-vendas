@@ -11,9 +11,9 @@ itens = ["Capacitor", "Compressor", "Filtro", "Termostato"]
 quantidades = [7, 6, 8, 10]
 precos = [10, 300, 100, 50]
 
-cliente_venda = "Ana"
-item_venda = "Compressor"
-quantidade_pedida = 1
+cliente_venda = input("Nome do cliente: ")
+item_venda = input("Item: ")
+quantidade_pedida = int(input("Quantidade: "))
 
 cliente_encontrado = False
 

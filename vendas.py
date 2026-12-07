@@ -26,3 +26,11 @@ if cliente_encontrado:
         if item == item_venda:
             if quantidade_pedida <= quantidades[posicao]:
                 quantidades[posicao] = quantidades[posicao] - quantidade_pedida
+                total_venda = quantidade_pedida * precos[posicao]
+                print("Venda efetivada")
+                print("Valor total: R$", total_venda)
+                print("Estoque restante:", quantidades[posicao])
+            else:
+                print("Erro, a venda não foi concluída. Estoque insuficiente para prosseguir, reveja o carrinho")
+else:
+    print("Cliente não encontrado")
